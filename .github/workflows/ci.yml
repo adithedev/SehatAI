@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: pip install -r requirements.txt pytest
+      - name: Unit tests + Python/JS engine parity
+        run: pytest -q
+      - name: Retraining must reproduce the shipped model
+        run: |
+          pip install -r requirements-dev.txt
+          cp web/model.json /tmp/model.before && python ml/train.py > /dev/null
+          python - <<'PY'
+          import json
+          a, b = json.load(open("/tmp/model.before")), json.load(open("web/model.json"))
+          assert a["weights"] == b["weights"] and a["bias"] == b["bias"], "model.json is stale - run python ml/train.py"
+          PY

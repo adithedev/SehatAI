@@ -1,0 +1,355 @@
+{
+ "aliases": {
+  "fever": [
+   "fever"
+  ],
+  "high fever": [
+   "fever"
+  ],
+  "feverish": [
+   "fever"
+  ],
+  "high temperature": [
+   "fever"
+  ],
+  "chills": [
+   "chill"
+  ],
+  "shivering": [
+   "chill"
+  ],
+  "cold": [
+   "cough",
+   "sneeze",
+   "nasal discharge present"
+  ],
+  "runny nose": [
+   "nasal discharge present"
+  ],
+  "blocked nose": [
+   "nasal discharge present"
+  ],
+  "sneezing": [
+   "sneeze"
+  ],
+  "sore throat": [
+   "throat sore"
+  ],
+  "throat pain": [
+   "throat sore"
+  ],
+  "throat ache": [
+   "throat sore"
+  ],
+  "cough": [
+   "cough"
+  ],
+  "dry cough": [
+   "non-productive cough"
+  ],
+  "cough with phlegm": [
+   "productive cough"
+  ],
+  "wheezing": [
+   "wheezing"
+  ],
+  "headache": [
+   "headache"
+  ],
+  "head ache": [
+   "headache"
+  ],
+  "head pain": [
+   "headache"
+  ],
+  "body pain": [
+   "myalgia"
+  ],
+  "body ache": [
+   "myalgia"
+  ],
+  "body aches": [
+   "myalgia"
+  ],
+  "muscle pain": [
+   "myalgia"
+  ],
+  "muscle ache": [
+   "myalgia"
+  ],
+  "tired": [
+   "fatigue"
+  ],
+  "tiredness": [
+   "fatigue"
+  ],
+  "fatigue": [
+   "fatigue"
+  ],
+  "exhausted": [
+   "fatigue"
+  ],
+  "weakness": [
+   "asthenia"
+  ],
+  "feeling weak": [
+   "asthenia"
+  ],
+  "vomiting": [
+   "vomiting"
+  ],
+  "vomit": [
+   "vomiting"
+  ],
+  "throwing up": [
+   "vomiting"
+  ],
+  "nausea": [
+   "nausea"
+  ],
+  "nauseous": [
+   "nausea"
+  ],
+  "feel sick": [
+   "nausea"
+  ],
+  "diarrhoea": [
+   "diarrhea"
+  ],
+  "diarrhea": [
+   "diarrhea"
+  ],
+  "loose motion": [
+   "diarrhea"
+  ],
+  "loose motions": [
+   "diarrhea"
+  ],
+  "loose stools": [
+   "diarrhea"
+  ],
+  "stomach pain": [
+   "pain abdominal"
+  ],
+  "stomach ache": [
+   "pain abdominal"
+  ],
+  "stomach cramps": [
+   "pain abdominal"
+  ],
+  "belly pain": [
+   "pain abdominal"
+  ],
+  "abdominal pain": [
+   "pain abdominal"
+  ],
+  "tummy pain": [
+   "pain abdominal"
+  ],
+  "bloating": [
+   "abdominal bloating"
+  ],
+  "constipation": [
+   "constipation"
+  ],
+  "chest pain": [
+   "pain chest"
+  ],
+  "chest tightness": [
+   "chest tightness"
+  ],
+  "chest discomfort": [
+   "chest discomfort"
+  ],
+  "shortness of breath": [
+   "shortness of breath"
+  ],
+  "short of breath": [
+   "shortness of breath"
+  ],
+  "breathless": [
+   "shortness of breath"
+  ],
+  "breathlessness": [
+   "shortness of breath"
+  ],
+  "trouble breathing": [
+   "shortness of breath"
+  ],
+  "breathing problem": [
+   "shortness of breath"
+  ],
+  "dizzy": [
+   "dizziness"
+  ],
+  "dizziness": [
+   "dizziness"
+  ],
+  "lightheaded": [
+   "dizziness"
+  ],
+  "vertigo": [
+   "vertigo"
+  ],
+  "palpitations": [
+   "palpitation"
+  ],
+  "palpitation": [
+   "palpitation"
+  ],
+  "heart racing": [
+   "palpitation"
+  ],
+  "racing heart": [
+   "palpitation"
+  ],
+  "swelling": [
+   "swelling"
+  ],
+  "swollen": [
+   "swelling"
+  ],
+  "itching": [
+   "pruritus"
+  ],
+  "itchy": [
+   "pruritus"
+  ],
+  "night sweats": [
+   "night sweat"
+  ],
+  "sweating": [
+   "sweating increased"
+  ],
+  "weight loss": [
+   "decreased body weight"
+  ],
+  "losing weight": [
+   "decreased body weight"
+  ],
+  "weight gain": [
+   "weight gain"
+  ],
+  "loss of appetite": [
+   "anorexia"
+  ],
+  "no appetite": [
+   "anorexia"
+  ],
+  "back pain": [
+   "pain back"
+  ],
+  "lower back pain": [
+   "low back pain"
+  ],
+  "blurred vision": [
+   "vision blurred"
+  ],
+  "blurry vision": [
+   "vision blurred"
+  ],
+  "cannot sleep": [
+   "sleeplessness"
+  ],
+  "insomnia": [
+   "sleeplessness"
+  ],
+  "sleepless": [
+   "sleeplessness"
+  ],
+  "sleepy": [
+   "sleepy"
+  ],
+  "anxious": [
+   "worry"
+  ],
+  "worried": [
+   "worry"
+  ],
+  "anxiety": [
+   "worry"
+  ],
+  "depressed": [
+   "mood depressed"
+  ],
+  "sad": [
+   "mood depressed"
+  ],
+  "hopeless": [
+   "feeling hopeless"
+  ],
+  "irritable": [
+   "irritable mood"
+  ],
+  "tremor": [
+   "tremor"
+  ],
+  "shaking": [
+   "tremor"
+  ],
+  "seizure": [
+   "seizure"
+  ],
+  "confused": [
+   "mental status changes"
+  ],
+  "confusion": [
+   "mental status changes"
+  ]
+ },
+ "mild_set": [
+  "fever",
+  "cough",
+  "sneeze",
+  "nasal discharge present",
+  "throat sore",
+  "headache",
+  "myalgia",
+  "fatigue",
+  "chill",
+  "asthenia"
+ ],
+ "food_context": [
+  "street food",
+  "outside food",
+  "ate outside",
+  "food poisoning",
+  "something i ate",
+  "ate something",
+  "restaurant food",
+  "stale food"
+ ],
+ "red_flags": [
+  {
+   "id": "cardiac",
+   "pattern": "(severe|crushing|sudden|radiating).{0,20}chest pain|chest pain.{0,30}(left arm|jaw|sweat)|pressure in (my )?chest",
+   "reason": "Possible cardiac emergency"
+  },
+  {
+   "id": "breathing",
+   "pattern": "difficulty breathing|can'?t breathe|cannot breathe|struggling to breathe|gasping",
+   "reason": "Severe breathing difficulty"
+  },
+  {
+   "id": "bleeding",
+   "pattern": "(cough(ing)?|vomit(ing)?|spit(ting)?).{0,12}blood|blood in (my )?(cough|sputum|stool|vomit|urine)|black (tarry )?stool|bleeding from (the )?mouth|blood (from|in) (my )?mouth",
+   "reason": "Possible internal bleeding"
+  },
+  {
+   "id": "neuro",
+   "pattern": "face droop|slurred speech|sudden weakness|loss of consciousness|unconscious|unresponsive|worst headache",
+   "reason": "Possible stroke or neurological emergency"
+  },
+  {
+   "id": "collapse",
+   "pattern": "fainting|fainted|passed out|severe abdominal pain|severe stomach pain",
+   "reason": "Possible acute emergency"
+  },
+  {
+   "id": "crisis",
+   "pattern": "suicid|kill myself|want to die|end my life|self[- ]harm",
+   "reason": "Mental-health crisis",
+   "crisis": true
+  }
+ ]
+}

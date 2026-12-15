@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Insights - SehatAI</title>
+  <meta name="description" content="How SehatAI works: model selection, calibration, benchmark results, and honest limitations." />
+  <meta name="theme-color" content="#2D5F8D" />
+  <link rel="icon" href="sehat_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="sehat_logo.png" alt="Sehat Logo" class="logo-left">
+      <div class="brand-text"><h1>Sehat</h1><p>Health Companion</p></div>
+    </div>
+    <button class="new-chat" onclick="location.href='index.html'">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      New Consultation
+    </button>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2"/></svg>Chat</a>
+      <a href="profile.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2"/></svg>Profile</a>
+      <a href="prescriptions.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/></svg>Prescriptions</a>
+      <a href="model.html" class="nav-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18M7 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model Insights</a>
+      <a href="About.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>About Sehat</a>
+    </nav>
+    <div class="sidebar-footer"><div class="emergency-card">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Emergency?</strong><p>Call 112 immediately</p></div></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="insights">
+      <h1>Model Insights</h1>
+      <p class="lede">Everything behind the chat, in the open: how the model was chosen, how it is calibrated, how it was tested, and where it should <em>not</em> be trusted. Current model: <code id="algo">loading…</code></p>
+
+      <div class="kpis" id="kpis"></div>
+
+      <section class="section">
+        <h3>Benchmark - 4 candidate models</h3>
+        <p class="lede" style="margin-bottom:6px">Top-3 accuracy on simulated patient reports. Models were <b>selected on a validation split</b>, then scored on test sets built from independent random seeds.</p>
+        <div class="legend"><span>Clean queries (2-5 symptoms)</span><span>Noisy queries (distractor symptoms added)</span></div>
+        <div id="bench"></div>
+        <div class="callout"><b>Honest reading:</b> the three Naive Bayes variants are statistically tied (top-3 ≈ 97%); Logistic Regression is clearly worse (≈ 85%) because 134 classes with one profile each leaves too little signal to fit a discriminative model. The dataset holds one symptom profile per disease, so this benchmark measures <u>how separable the knowledge base is</u> - <b>not clinical accuracy</b>. The real gains over the original project are in robustness, calibration, explainability and safety.</div>
+      </section>
+
+      <section class="section">
+        <h3>Probability calibration</h3>
+        <div class="cal-compare" id="cal"></div>
+        <p class="lede" style="margin:10px 0 0">Naive Bayes posteriors are famously over-confident because they assume symptoms are independent. A single temperature parameter <code>T</code> is fitted on the validation set by minimising negative log-likelihood. The app then displays with a deliberately <b>more conservative T = <span id="tdisp"></span></b> than the NLL-optimal value, because simulated data is cleaner than real patient text.</p>
+      </section>
+
+      <section class="section">
+        <h3>Inference pipeline</h3>
+        <div class="pipeline">
+          <div><b>01</b><h4>Safety gate</h4><p>6 regex red-flag rules (cardiac, stroke, bleeding, collapse, breathing, mental-health crisis) override the model and escalate to 112 / Tele-MANAS 14416.</p></div>
+          <div><b>02</b><h4>NLP extraction</h4><p>98 lay-term aliases, word-boundary regex, overlap masking and negation ("no fever") map free text onto 398 clinical features.</p></div>
+          <div><b>03</b><h4>ML scoring</h4><p>Multinomial Naive Bayes trained on 16k simulated patient reports; log-prior boost for common conditions.</p></div>
+          <div><b>04</b><h4>Calibration</h4><p>Temperature-scaled softmax keeps confidence honest instead of 99% on two symptoms.</p></div>
+          <div><b>05</b><h4>Explainability</h4><p>Each result lists the symptoms that drove it, a confidence read-out (top-1, margin, entropy) and what to check next.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Responsible AI &amp; limitations</h3>
+        <ul style="padding-left:18px;line-height:1.85;color:var(--gray-700)">
+          <li>Educational demo - <strong>not a medical device</strong> and not a diagnosis.</li>
+          <li><span id="nsupp">19</span> alarming conditions (cancers, HIV, kidney disease…) are deliberately suppressed: they cannot be inferred from a few self-reported symptoms.</li>
+          <li>Training data is synthetic augmentation of a single-profile-per-disease table; it contains no real patient records and no prevalence information.</li>
+          <li>Everything runs on-device. No analytics, no server calls, no API keys - your text never leaves the browser.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="insights.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About SehatAI - Explainable ML Symptom Triage</title>
+  <meta name="description" content="About SehatAI, how it works, and the developer behind it." />
+  <meta name="theme-color" content="#2D5F8D" />
+  <link rel="icon" href="sehat_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="sehat_logo.png" alt="Sehat Logo" class="logo-left">
+      <div class="brand-text"><h1>Sehat</h1><p>Health Companion</p></div>
+    </div>
+    <button class="new-chat" onclick="location.href='index.html'">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      New Consultation
+    </button>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2"/></svg>Chat</a>
+      <a href="profile.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2"/></svg>Profile</a>
+      <a href="prescriptions.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/></svg>Prescriptions</a>
+      <a href="model.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18M7 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model Insights</a>
+      <a href="About.html" class="nav-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>About Sehat</a>
+    </nav>
+    <div class="sidebar-footer"><div class="emergency-card">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Emergency?</strong><p>Call 112 immediately</p></div></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="profile-content">
+      <div class="page-header" style="margin-bottom:24px">
+        <h1>About SehatAI</h1>
+        <p>An explainable machine-learning health companion that runs entirely in your browser.</p>
+      </div>
+
+      <section class="section">
+        <h3>What is SehatAI?</h3>
+        <p><strong>SehatAI</strong> turns plain-English symptoms into a ranked list of similar conditions - with the evidence behind each ranking - wrapped in clinical red-flag safety rules. It exists to reduce uncertainty and point people toward the right level of care. It does not replace doctors, clinics, or hospitals.</p>
+      </section>
+
+      <section class="section">
+        <h3>How SehatAI works</h3>
+        <ul style="padding-left:18px;line-height:1.85;color:var(--gray-700)">
+          <li><strong>Safety first:</strong> regex red-flag rules (chest pain, bleeding, stroke signs, breathing trouble, self-harm) bypass the model and escalate to 112 or Tele-MANAS 14416.</li>
+          <li><strong>NLP extraction:</strong> 98 lay-term aliases, word-boundary matching and negation handling ("no fever") map free text onto 398 clinical features.</li>
+          <li><strong>Machine learning:</strong> a Naive Bayes model trained on 16,000 simulated patient reports ranks 134 conditions; probabilities are temperature-calibrated.</li>
+          <li><strong>Explainability:</strong> every result shows which symptoms drove it, how confident the model is (top-1, margin, entropy) and what to check next.</li>
+          <li><strong>Privacy by design:</strong> the model ships as a ~430 KB JSON file and runs in your browser - no server, no tracking.</li>
+        </ul>
+        <p style="margin-top:12px"><a href="model.html" style="color:var(--primary);font-weight:600">See the benchmarks and limitations →</a></p>
+      </section>
+
+      <section class="section">
+        <h3>Medical disclaimer</h3>
+        <p>SehatAI provides informational suggestions only and is <strong>not a medical diagnosis system</strong>. Always consult a qualified healthcare professional for diagnosis, treatment, or emergencies.</p>
+      </section>
+
+      <section class="section">
+        <h3>About the creator</h3>
+        <div class="creator">
+          <img src="author.jpg" alt="Portrait of the developer" width="104" height="104">
+          <div style="flex:1;min-width:240px">
+            <p>SehatAI is designed and developed by <strong>Aditya Sharma</strong> (Adi), a Computer Science &amp; Engineering student focused on machine learning, backend systems and applied AI. The project prioritises responsible AI, safety constraints and honest evaluation over exaggerated claims.</p>
+            <div class="link-pills">
+              <a href="https://adi-thedev-portfolio.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+              <a href="https://github.com/adithedev" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/adi-thedev/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>
