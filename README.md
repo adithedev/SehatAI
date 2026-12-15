@@ -9,7 +9,7 @@
 [![CI](https://github.com/adithedev/SehatAI/actions/workflows/ci.yml/badge.svg)](https://github.com/adithedev/SehatAI/actions)
 ![Python](https://img.shields.io/badge/python-3.10+-2D5F8D) ![JS](https://img.shields.io/badge/inference-in--browser-00A896) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[**Live demo**](https://adi-thedev-portfolio.vercel.app) · [Model card](MODEL_CARD.md) · [GitHub](https://github.com/adithedev) · [LinkedIn](https://www.linkedin.com/in/adi-thedev/)
+[**Live demo**]([https://adi-thedev-portfolio.vercel.app](https://sehat-ai-flame.vercel.app/)) · [Model card](MODEL_CARD.md) · [GitHub](https://github.com/adithedev) · [LinkedIn](https://www.linkedin.com/in/adi-thedev/)
 
 </div>
 
